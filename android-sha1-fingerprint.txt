@@ -1,0 +1,36 @@
+# Android SHA-1 Certificate Fingerprint
+# 
+# This file stores your SHA-1 fingerprint for Google OAuth setup
+# 
+# SHA-1 Fingerprint (Debug Keystore):
+SHA-1: 1D:8D:F9:02:3A:AE:27:9A:B9:96:10:23:87:9A:1D:00:C8:71:5B:D3
+
+# SHA-256 Fingerprint:
+SHA-256: 08:20:32:63:09:EE:86:FA:1B:27:C8:90:5F:08:99:F1:08:8F:57:DC:51:99:41:F1:F9:AE:01:B7:69:C5:0D:CA
+
+# Keystore Details:
+# Alias: androiddebugkey
+# Location: ~/.android/debug.keystore
+# Created: November 15, 2025
+# Valid until: April 2, 2053
+# Owner: CN=Android Debug, O=Android, C=US
+
+# Android OAuth Client ID:
+Android Client ID: 1030168142289-t1tn0vc3vr68a3u6h58r98haf06r76fr.apps.googleusercontent.com
+
+# Next Steps:
+# 1. ✅ Android OAuth Client created in Google Cloud Console
+# 2. ⚠️  IMPORTANT: Add Android Client ID to Supabase:
+#    - Go to Supabase Dashboard → Authentication → Providers → Google
+#    - Add this Client ID to "Authorized Client IDs":
+#      1030168142289-t1tn0vc3vr68a3u6h58r98haf06r76fr.apps.googleusercontent.com
+#    - Click "Save"
+# 3. ✅ Android Client ID added to native-auth-config.ts
+# 4. Test Google Sign-In on Android device
+
+# Note: This is the DEBUG keystore SHA-1 (for testing)
+# For production, you'll need to create a release keystore and get its SHA-1 separately.
+
+# Date: Generated November 15, 2025
+# Status: ✅ Complete - SHA-1 fingerprint obtained
+

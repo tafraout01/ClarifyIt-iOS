@@ -1,0 +1,42 @@
+<svg version="1.2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+	<style>
+		.s0 { fill: #006cff } 
+		.s1 { opacity: 1;fill: #0071ff } 
+		.s2 { opacity: 1;fill: #000000 } 
+		.s3 { fill: #0086ff } 
+		.s4 { opacity: 1;fill: #008dff } 
+		.s5 { opacity: 1;fill: #0078ff } 
+		.s6 { opacity: 1;fill: #007fff } 
+		.s7 { opacity: 1;fill: #0096ff } 
+		.s8 { opacity: 1;fill: #00a0ff } 
+		.s9 { opacity: 1;fill: #00dfff } 
+		.s10 { opacity: 1;fill: #00d0ff } 
+		.s11 { opacity: 1;fill: #00c1ff } 
+		.s12 { opacity: 1;fill: #00c9ff } 
+		.s13 { opacity: 1;fill: #00b8ff } 
+		.s14 { opacity: 1;fill: #00b1ff } 
+		.s15 { opacity: 1;fill: #00a8ff } 
+		.s16 { opacity: 1;fill: #00d8ff } 
+		.s17 { opacity: 1;fill: #f4f8fa } 
+		.s18 { opacity: 1;fill: #0268fd } 
+		.s19 { opacity: .94;fill: #6ee1fe } 
+		.s20 { opacity: .87;fill: #5bb7fe } 
+		.s21 { opacity: .14;fill: #b7eafe } 
+		.s22 { opacity: .09;fill: #309afe } 
+		.s23 { opacity: .07;fill: #a2dafe } 
+		.s24 { fill: #0062a2 } 
+		.s25 { opacity: .71;fill: #8edcfe } 
+		.s26 { opacity: .52;fill: #9ae1fe } 
+		.s27 { opacity: .34;fill: #ace7fe } 
+		.s28 { opacity: .47;fill: #6ebffe } 
+		.s29 { opacity: .23;fill: #8ad6fe } 
+		.s30 { opacity: .29;fill: #117dfe } 
+		.s31 { opacity: .38;fill: #2ab7fe } 
+		.s32 { opacity: .21;fill: #3d9efe } 
+	</style>
+	<g id="Background">
+		<path id="Path 0" class="s0" d="m101 746l8-8-1-26 3-8h8l5 6h4l5-8 13-2 12 2 4 6 11 2 4-6h11l6 6h9l4 6 24-2 9 11 12 7 17 1 15 16 14 3 5 6 11 2 5 8 12-2 8 6 17 3 14 15 22 1 16 23 9 6 10 2 6 8h5l6 6 10 1 9 14 10 3 5 8h5l8 14 8 8h7l10 13v4l12 7-2 22 4 7-4 8 5 12-8 1h-3-37-6-7l-21-2-9-1-21-3-6-1-5-1-72-20v-5l-5-4h-8l-3-3h-4l-1 3-21-8-9-4-7-4-7-3-54-34-12-9-6-5-8-6-1-1-7-7-4-3-9-8-1-1-10-10-2-2-2-2-15-15-4-5-13-16z"/>
+		<path id="Path 1" class="s1" d="m52 650l6-2-2-17-4-2 3-30 10-2 8-7 22-2 9 2 8 8h14l3-4h7l8 5h12l8 11 5 2h11l3 4h8l5 6 22 3 5 7h9l9 7 6 9h12l8 14 13-2 15 13 18 5 5 8h15l5 9h9l19 21 18 5 6 7h11l5 8 8 1 10 13h13l9 13 29 6 3 9 9 4 5 10 10 10h8l4 9 9 1 5 7 12 2 2 7 8 5 12-1 8 12 24 9 3 3v8l4 2 5 11 6 2 6 7v6l6 8 12 2 2 7 5 2-1 13-4 3v11l-13 5-13 3-8 2-9 2-8 2-17 2-15 2h-4l-20 1-5-12 4-8-4-7 2-22-12-7v-4l-10-13h-7l-8-8-8-14h-5l-5-8-10-3-9-14-10-1-6-6h-5l-6-8-10-2-9-6-16-23-22-1-14-15-17-3-8-6-12 2-5-8-11-2-5-6-14-3-15-16-17-1-12-7-9-11-24 2-4-6h-9l-6-6h-11l-4 6-11-2-4-6-12-2-13 2-5 8h-4l-5-6h-8l-3 8 1 26-8 8-23-36z"/>
+		<!-- Truncated: using same SVG content as ai_studio_web/assets/logo.svg -->
+	</g>
+</svg>

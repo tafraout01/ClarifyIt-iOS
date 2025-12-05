@@ -1,0 +1,207 @@
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #dae4ff 0%, #eef2ff 55%, #f7f9ff 100%);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #0f172a;
+  transition: background 0.3s ease;
+}
+
+.dark-theme .app-layout {
+  background: linear-gradient(180deg, #0a0e1a 0%, #0f172a 55%, #0f172a 100%);
+  color: #f1f5f9;
+}
+
+.dark-theme .app-layout__nav {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.dark-theme .app-layout__nav button {
+  color: #94a3b8;
+}
+
+.dark-theme .app-layout__nav button.active {
+  color: #818cf8;
+  background: rgba(99, 102, 241, 0.2);
+}
+
+.dark-theme .icon-button {
+  background: rgba(30, 41, 59, 0.9);
+  color: #f1f5f9;
+}
+
+/* Blue headers in dark mode - matching logo */
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme h4 {
+  color: #0071ff !important;
+}
+
+.app-layout__header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  /* IMPORTANT: Add safe area padding for iOS (time, battery icons) */
+  padding-top: calc(20px + env(safe-area-inset-top, 0px));
+  padding-right: clamp(16px, 8vw, 48px);
+  padding-bottom: 12px;
+  padding-left: clamp(16px, 8vw, 48px);
+  gap: 12px;
+  position: relative;
+  z-index: 10;
+}
+
+.app-layout__header .header-left,
+.app-layout__header .header-center,
+.app-layout__header .header-right {
+  display: flex;
+  align-items: center;
+}
+
+.header-left {
+  justify-content: flex-start;
+}
+
+.header-center {
+  justify-content: center;
+}
+
+.header-right {
+  justify-content: flex-end;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 22px 48px -30px rgba(79, 70, 229, 0.35);
+}
+
+.header-logo {
+  width: clamp(64px, 10vw, 88px);
+  height: clamp(64px, 10vw, 88px);
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+}
+
+.app-layout__content {
+  flex: 1;
+  /* Add safe area insets to the existing padding */
+  padding-left: calc(clamp(16px, 8vw, 64px) + env(safe-area-inset-left, 0px));
+  padding-right: calc(clamp(16px, 8vw, 64px) + env(safe-area-inset-right, 0px));
+  padding-bottom: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* Prevent overflow */
+  overflow-x: hidden;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.app-layout__nav {
+  position: fixed;
+  left: 50%;
+  /* IMPORTANT: Add safe area padding for iOS (home indicator) */
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  width: min(420px, calc(100% - 32px));
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  box-shadow: 0 45px 75px -45px rgba(79, 70, 229, 0.4);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 10px 4px;
+  z-index: 20;
+}
+
+.app-layout__nav button {
+  border: none;
+  background: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  color: #6b7280;
+  font-weight: 600;
+  border-radius: 18px;
+}
+
+.app-layout__nav button.active {
+  color: #4338ca;
+  background: rgba(99, 102, 241, 0.12);
+}
+
+.app-layout__nav button span.material-symbols-outlined {
+  font-size: 22px;
+}
+
+@media (min-width: 768px) {
+  .app-layout__content {
+    padding-bottom: 120px;
+  }
+}
+
+/* Enable pinch-to-zoom across the entire app */
+html,
+body {
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Allow zooming on all content containers */
+.app-layout__content,
+.math-card,
+.analysis-card,
+.chat-messages,
+.quiz-container,
+.flashcards-container,
+.dashboard-content,
+.home-content {
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Ensure text elements allow selection and zooming */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li,
+span:not(.subtitle-badge),
+div:not(.danger-button):not(.icon-button) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+/* Keep touch-action: manipulation only for buttons to prevent double-tap delay */
+button,
+input,
+textarea,
+select,
+a {
+  touch-action: manipulation;
+}
+
+/* But allow zooming on button text content */
+button * {
+  touch-action: pan-x pan-y pinch-zoom;
+  -webkit-user-select: text;
+  user-select: text;
+}

@@ -1,0 +1,427 @@
+.history-page {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 160px;
+}
+
+.history-page.empty {
+  text-align: center;
+  align-content: start;
+}
+
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 26px;
+  padding: clamp(18px, 4vw, 28px);
+  box-shadow: 0 45px 75px -48px rgba(79, 70, 229, 0.32);
+}
+
+.history-header h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+}
+
+.history-header p {
+  margin: 6px 0 0;
+  color: #4b5a7a;
+}
+
+.primary {
+  border: none;
+  border-radius: 16px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 25px 55px -34px rgba(79, 70, 229, 0.48);
+}
+
+.log-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 24px;
+  padding: 14px 18px;
+  box-shadow: 0 45px 75px -52px rgba(79, 70, 229, 0.28);
+}
+
+.log-controls select {
+  border-radius: 14px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 8px 12px;
+  font-size: 1rem;
+}
+
+.history-list {
+  display: grid;
+  gap: 12px;
+}
+
+.history-folder {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 20px;
+  box-shadow: 0 45px 75px -48px rgba(79, 70, 229, 0.32);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.history-folder:hover {
+  box-shadow: 0 50px 80px -45px rgba(79, 70, 229, 0.4);
+}
+
+.history-folder.expanded {
+  box-shadow: 0 50px 80px -45px rgba(79, 70, 229, 0.45);
+}
+
+.folder-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px clamp(18px, 4vw, 24px);
+  min-height: 72px;
+}
+
+.folder-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  flex-shrink: 0;
+}
+
+.folder-icon .material-symbols-outlined {
+  font-size: 28px;
+}
+
+.folder-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.folder-info h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1f2f50;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folder-info time {
+  display: block;
+  margin-top: 4px;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.folder-toggle {
+  border: none;
+  background: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  flex-shrink: 0;
+  transition: background 0.2s ease;
+}
+
+.folder-toggle:hover {
+  background: rgba(148, 163, 184, 0.1);
+}
+
+.folder-toggle .material-symbols-outlined {
+  font-size: 24px;
+}
+
+.folder-content {
+  padding: 0 clamp(18px, 4vw, 24px) 18px;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+  margin-top: 8px;
+  padding-top: 18px;
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.summary {
+  margin: 0 0 16px;
+  color: #1f2f50;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.key-points {
+  margin: 0 0 20px;
+  padding-left: 20px;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.key-points li {
+  margin-bottom: 6px;
+}
+
+.folder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+}
+
+.folder-actions button {
+  border: none;
+  border-radius: 12px;
+  padding: 10px 14px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.folder-actions button:hover {
+  background: rgba(99, 102, 241, 0.18);
+}
+
+.folder-actions button .material-symbols-outlined {
+  font-size: 18px;
+}
+
+.folder-actions .delete-action {
+  background: rgba(239, 68, 68, 0.12);
+  color: #dc2626;
+}
+
+.folder-actions .delete-action:hover {
+  background: rgba(239, 68, 68, 0.18);
+}
+
+.log-button {
+  border: none;
+  border-radius: 16px;
+  padding: 12px 14px;
+  background: rgba(34, 197, 94, 0.16);
+  color: #15803d;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(34, 197, 94, 0.92);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 18px;
+  box-shadow: 0 25px 55px -34px rgba(22, 163, 74, 0.4);
+}
+
+@media (max-width: 768px) {
+  .history-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  
+  .history-header .primary {
+    align-self: flex-start;
+    margin-top: 12px;
+  }
+  
+  .folder-actions {
+    flex-direction: column;
+  }
+  
+  .folder-actions button {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (min-width: 769px) {
+  .folder-actions {
+    flex-wrap: wrap;
+  }
+}
+
+/* Dark mode - history header has white background, text should be dark */
+.dark-theme .history-header {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.dark-theme .history-header h1 {
+  color: #0071ff;
+}
+
+.dark-theme .history-header p {
+  color: #4b5a7a;
+}
+
+/* History folders have white background even in dark mode, so text should be dark */
+.dark-theme .folder-info h2 {
+  color: #0071ff;
+}
+
+.dark-theme .folder-info time {
+  color: #94a3b8;
+}
+
+.dark-theme .summary {
+  color: #1f2f50;
+}
+
+.dark-theme .key-points {
+  color: #475569;
+}
+
+/* Log controls have white background, text should be dark */
+.dark-theme .log-controls {
+  background: rgba(255, 255, 255, 0.94);
+  color: #1f2f50;
+}
+
+.dark-theme .log-controls select {
+  color: #1f2f50;
+}
+
+/* Two-section layout */
+.history-section {
+  margin-bottom: 32px;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  color: #1f2f50;
+}
+
+.section-title .material-symbols-outlined {
+  font-size: 28px;
+  color: #0071ff;
+}
+
+.analysis-section .section-title .material-symbols-outlined {
+  color: #0071ff;
+}
+
+.math-section .section-title .material-symbols-outlined {
+  color: #f59e0b;
+}
+
+/* Math project styling */
+.history-folder.math-project {
+  border-left: 4px solid #f59e0b;
+}
+
+.history-folder.analysis-project {
+  border-left: 4px solid #0071ff;
+}
+
+.math-project .folder-icon {
+  background: rgba(245, 158, 11, 0.12);
+  color: #d97706;
+}
+
+.math-preview {
+  margin: 16px 0;
+  padding: 12px;
+  background: rgba(245, 158, 11, 0.08);
+  border-radius: 12px;
+  border-left: 3px solid #f59e0b;
+}
+
+.math-preview p {
+  margin: 6px 0;
+  color: #1f2f50;
+  font-size: 0.9rem;
+}
+
+.math-preview strong {
+  color: #d97706;
+}
+
+/* Header actions */
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.empty-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+/* Dark mode adjustments */
+.dark-theme .section-title {
+  color: #0071ff;
+}
+
+.dark-theme .math-preview {
+  background: rgba(245, 158, 11, 0.15);
+}
+
+.dark-theme .math-preview p {
+  color: #f1f5f9;
+}
+
+.dark-theme .math-preview strong {
+  color: #fbbf24;
+}
+
+@media (max-width: 768px) {
+  .header-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+  
+  .header-actions .primary {
+    width: 100%;
+  }
+  
+  .empty-actions {
+    flex-direction: column;
+  }
+  
+  .empty-actions .primary {
+    width: 100%;
+  }
+}

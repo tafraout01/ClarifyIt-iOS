@@ -1,0 +1,195 @@
+.flashcards-page {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 160px;
+}
+
+.flashcards-page.empty {
+  text-align: center;
+  align-content: start;
+}
+
+.flashcards-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 26px;
+  padding: clamp(18px, 4vw, 28px);
+  box-shadow: 0 45px 75px -48px rgba(79, 70, 229, 0.32);
+}
+
+.flashcards-header h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+}
+
+.flashcards-header p {
+  margin: 6px 0 0;
+  color: #4b5a7a;
+}
+
+.ghost {
+  border: none;
+  border-radius: 16px;
+  padding: 10px 16px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.flashcard-view {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.card {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 3 / 4;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 28px;
+  padding: 24px;
+  box-shadow: 0 45px 75px -45px rgba(79, 70, 229, 0.35);
+  backface-visibility: hidden;
+  display: grid;
+  gap: 16px;
+  align-content: center;
+  text-align: center;
+  transition: transform 0.6s ease;
+}
+
+.card-face.front {
+  transform: rotateY(0deg);
+}
+
+.card-face.back {
+  transform: rotateY(180deg);
+}
+
+.card.flipped .front {
+  transform: rotateY(-180deg);
+}
+
+.card.flipped .back {
+  transform: rotateY(0deg);
+}
+
+.card .label {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6366f1;
+}
+
+.card p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1f2f50;
+}
+
+.card small {
+  color: #94a3b8;
+}
+
+.hint {
+  margin: 0;
+  color: #6b7280;
+}
+
+.flashcard-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 24px;
+  padding: 12px 16px;
+  box-shadow: 0 45px 75px -52px rgba(79, 70, 229, 0.28);
+}
+
+.flashcard-controls button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.counter {
+  font-weight: 700;
+  color: #1f2f50;
+}
+
+/* Dark mode - flashcards header has white background, text should be dark */
+.dark-theme .flashcards-header {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.dark-theme .flashcards-header h1 {
+  color: #0071ff;
+}
+
+.dark-theme .flashcards-header p {
+  color: #4b5a7a;
+}
+
+/* Flashcard cards have white background even in dark mode, so text should be dark */
+.dark-theme .card .label {
+  color: #6366f1;
+}
+
+.dark-theme .card p {
+  color: #1f2f50;
+}
+
+.dark-theme .card small {
+  color: #94a3b8;
+}
+
+.dark-theme .hint {
+  color: #c4b5fd;
+}
+
+.dark-theme .counter {
+  color: #1f2f50;
+}
+
+/* Flashcard controls have white background, text should be dark */
+.dark-theme .flashcard-controls {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.dark-theme .flashcard-controls button {
+  color: #4338ca;
+}
+
+/* Subtitle badge style - same as landing page badge */
+.subtitle-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #312e81;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.dark-theme .subtitle-badge {
+  color: #0071ff;
+  background: rgba(0, 113, 255, 0.15);
+}

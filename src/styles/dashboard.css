@@ -1,0 +1,648 @@
+.dashboard {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 160px;
+  max-width: 960px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.dashboard-logo-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: clamp(32px, 5vw, 48px) 16px clamp(24px, 4vw, 32px);
+  margin-bottom: 0;
+}
+
+.dashboard-logo {
+  width: clamp(180px, 22vw, 240px);
+  height: clamp(180px, 22vw, 240px);
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+}
+
+.profile-card {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
+  padding: clamp(24px, 5vw, 36px);
+  box-shadow: 0 45px 75px -45px rgba(79, 70, 229, 0.32);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+}
+
+.avatar {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: white;
+  font-weight: 700;
+  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 30px 60px -45px rgba(79, 70, 229, 0.5);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+}
+
+.avatar:active {
+  transform: scale(0.95);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Hide edit icon - avatar is now directly tappable */
+.avatar-edit {
+  display: none;
+}
+
+.profile-greeting {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  text-align: center;
+  color: #1f2f50;
+}
+
+.subscription-card,
+.no-projects-card,
+.goals-card,
+.planner-card,
+.stats-card,
+.recent-card,
+.tip-card,
+.cta-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 28px;
+  padding: clamp(20px, 5vw, 32px);
+  box-shadow: 0 45px 75px -48px rgba(79, 70, 229, 0.32);
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  transition: background 0.3s ease;
+}
+
+.dark-theme .subscription-card,
+.dark-theme .no-projects-card,
+.dark-theme .goals-card,
+.dark-theme .planner-card,
+.dark-theme .stats-card,
+.dark-theme .recent-card,
+.dark-theme .tip-card,
+.dark-theme .cta-card,
+.dark-theme .profile-card {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  color: #f1f5f9;
+}
+
+/* Analysis button card - standalone styles to match platform design */
+.analysis-button-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 28px;
+  padding: 0;
+  box-shadow: 0 45px 75px -48px rgba(79, 70, 229, 0.32);
+  display: grid;
+  justify-items: stretch;
+  transition: background 0.3s ease;
+}
+
+.analysis-button {
+  width: 100%;
+  border: none;
+  background: none;
+  padding: clamp(20px, 5vw, 32px);
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  text-align: left;
+  transition: transform 0.2s ease;
+}
+
+.analysis-button:hover {
+  transform: translateY(-2px);
+}
+
+.analysis-button:active {
+  transform: translateY(0);
+}
+
+.analysis-button .material-symbols-outlined {
+  font-size: 32px;
+  color: #4338ca;
+  flex-shrink: 0;
+}
+
+.analysis-button h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  color: #1f2f50;
+  font-weight: 700;
+}
+
+.analysis-button p {
+  margin: 0;
+  color: #4b5a7a;
+  line-height: 1.5;
+  font-size: 0.95rem;
+}
+
+/* Dark mode for analysis button only */
+.dark-theme .analysis-button-card {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+.dark-theme .analysis-button h3 {
+  color: #0071ff;
+}
+
+.dark-theme .analysis-button .material-symbols-outlined {
+  color: #c4b5fd;
+}
+
+.dark-theme .analysis-button p {
+  color: #94a3b8;
+}
+
+/* Dark mode text color overrides - make hard-to-read text purple */
+.dark-theme .profile-greeting {
+  color: #c4b5fd;
+}
+
+.dark-theme .subscription-card .copy {
+  color: #c4b5fd;
+}
+
+.dark-theme .goals-card header h2,
+.dark-theme .planner-card h2,
+.dark-theme .stats-card h2,
+.dark-theme .recent-card h2,
+.dark-theme .tip-card h2,
+.dark-theme .cta-card h2 {
+  color: #0071ff;
+}
+
+.dark-theme .goals-card .completed,
+.dark-theme .goals-card li button {
+  color: #c4b5fd;
+}
+
+.dark-theme .goals-card .empty,
+.dark-theme .plan-list .empty,
+.dark-theme .recent-list .empty,
+.dark-theme .tip-card p,
+.dark-theme .cta-card p {
+  color: #c4b5fd;
+}
+
+.dark-theme .donut-label {
+  color: #c4b5fd;
+}
+
+.dark-theme .donut-label small {
+  color: #c4b5fd;
+}
+
+.dark-theme .stats-hint {
+  color: #c4b5fd;
+}
+
+.dark-theme .icon-pill {
+  color: #c4b5fd;
+}
+
+.no-projects-card {
+  text-align: center;
+}
+
+.no-projects-button {
+  white-space: normal;
+  line-height: 1.6;
+  padding: 16px 24px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.subscription-card .plan {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.15rem;
+}
+
+.subscription-card .copy {
+  margin: 0;
+  color: #4b5a7a;
+  line-height: 1.6;
+}
+
+.subscription-actions,
+.modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.primary,
+.ghost,
+.cta-card button.primary,
+.subscription-actions .primary,
+.subscription-actions .ghost {
+  border-radius: 18px;
+  padding: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.primary {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  box-shadow: 0 25px 55px -34px rgba(79, 70, 229, 0.5);
+}
+
+.ghost,
+.subscription-actions .ghost {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f2f50;
+  box-shadow: 0 22px 48px -28px rgba(79, 70, 229, 0.28);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.goals-card header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.goals-card header h2 {
+  margin: 0;
+}
+
+.goals-header-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: -8px;
+  margin-bottom: 8px;
+}
+
+.goals-header-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.goals-card ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.goals-card li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.08);
+  width: 100%;
+}
+
+.goals-card label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.goals-card input[type='checkbox'] {
+  accent-color: #6366f1;
+}
+
+.goals-card .completed {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.goals-card li button {
+  border: none;
+  background: none;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.goals-card .empty,
+.plan-list .empty,
+.recent-list .empty,
+.tip-card p,
+.cta-card p {
+  margin: 0;
+  color: #4b5a7a;
+}
+
+.planner-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.planner-header button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.plan-list {
+  display: grid;
+  gap: 12px;
+}
+
+.plan-list article {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  background: rgba(99, 102, 241, 0.08);
+  width: 100%;
+}
+
+.icon-pill {
+  width: 42px;
+  height: 42px;
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.15);
+  color: #4338ca;
+  display: grid;
+  place-items: center;
+}
+
+.stats-body {
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+}
+
+.donut {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin: 0 auto;
+}
+
+.donut svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.donut-segment {
+  fill: transparent;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.donut-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  color: #111827;
+}
+
+.donut-label span {
+  font-size: 1.8rem;
+}
+
+.donut-label small {
+  color: #6b7280;
+}
+
+.stats-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.stats-legend li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.stats-legend .dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.recent-list {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+
+.recent-list button {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  border-radius: 18px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  background: rgba(99, 102, 241, 0.08);
+  color: inherit;
+}
+
+.recent-list button span {
+  font-size: 24px;
+  color: #4338ca;
+}
+
+.tip-card p {
+  font-style: italic;
+  font-size: 1.05rem;
+}
+
+.cta-card {
+  text-align: center;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-card {
+  width: min(420px, 100%);
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  display: grid;
+  gap: 16px;
+  box-shadow: 0 35px 75px -35px rgba(15, 23, 42, 0.4);
+}
+
+.modal-card h2 {
+  margin: 0;
+}
+
+.modal-card p {
+  margin: 0;
+  color: #4b5a7a;
+}
+
+.modal-card input[type='text'] {
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+/* Dark mode - modal card has white background, text should be dark */
+.dark-theme .modal-card {
+  color: #1f2f50;
+  background: white;
+}
+
+.dark-theme .modal-card h2 {
+  color: #0071ff;
+}
+
+.dark-theme .modal-card p {
+  color: #4b5a7a;
+}
+
+.dark-theme .modal-card input[type='text'] {
+  color: #1f2f50;
+}
+
+.c-1 {
+  color: #6366f1;
+}
+
+.c-2 {
+  color: #0ea5e9;
+}
+
+.c-3 {
+  color: #f97316;
+}
+
+.c-4 {
+  color: #10b981;
+}
+
+.c-5 {
+  color: #ec4899;
+}
+
+.stats-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 28px;
+  padding: clamp(20px, 5vw, 32px);
+  box-shadow: 0 45px 75px -48px rgba(79, 70, 229, 0.32);
+  display: grid;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.stats-card:focus {
+  outline: 3px solid rgba(99, 102, 241, 0.35);
+  outline-offset: 4px;
+}
+
+.stats-hint {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #4b5a7a;
+}
+
+@media (min-width: 840px) {
+  .subscription-actions,
+  .modal-actions {
+    flex-direction: row;
+  }
+
+  .stats-body {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+
+  .dashboard {
+    gap: 32px;
+  }
+}
+
+/* Subtitle badge style - same as landing page badge */
+.subtitle-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #312e81;
+  font-weight: 600;
+  font-size: 0.9em;
+  line-height: inherit;
+}
+
+.dark-theme .subtitle-badge {
+  color: #0071ff;
+  background: rgba(0, 113, 255, 0.15);
+}

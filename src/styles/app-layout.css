@@ -1,0 +1,86 @@
+.app-shell {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #dae4ff 0%, #eef2ff 55%, #f7f9ff 100%);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #0f172a;
+}
+
+.app-shell__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  gap: 16px;
+}
+
+.icon-button {
+  appearance: none;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #1f2f50;
+  box-shadow: 0 18px 45px -35px rgba(99, 102, 241, 0.4);
+}
+
+.app-shell__profile {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.9);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 24px 55px -35px rgba(79, 70, 229, 0.45);
+  color: #4338ca;
+}
+
+.app-shell__content {
+  flex: 1;
+  padding: 0 clamp(16px, 6vw, 64px) clamp(80px, 10vw, 128px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 3vw, 28px);
+}
+
+.app-shell__nav {
+  position: sticky;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(255, 255, 255, 0.88);
+  padding: 12px 8px;
+  gap: 6px;
+  border-radius: 24px 24px 0 0;
+  box-shadow: 0 -20px 40px -35px rgba(79, 70, 229, 0.35);
+}
+
+.app-shell__nav a {
+  text-decoration: none;
+  color: #475569;
+  font-weight: 600;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  padding: 8px 0;
+  border-radius: 16px;
+}
+
+.app-shell__nav a.active {
+  color: #4338ca;
+  background: rgba(99, 102, 241, 0.12);
+}
+
+@media (max-width: 640px) {
+  .app-shell__content {
+    padding-inline: 20px;
+    padding-bottom: 120px;
+  }
+}

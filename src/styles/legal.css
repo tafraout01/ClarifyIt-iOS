@@ -1,0 +1,102 @@
+.legal-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #dae4ff 0%, #eef2ff 55%, #f7f9ff 100%);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #0f172a;
+  padding: calc(env(safe-area-inset-top, 0) + 32px) clamp(16px, 8vw, 96px) 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.legal-page header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #1e3060;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 20px 45px -35px rgba(99, 102, 241, 0.4);
+}
+
+.legal-page h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 5vw, 2.6rem);
+  line-height: 1.2;
+}
+
+.legal-meta {
+  margin: 8px 0 0;
+  color: #4b5a7a;
+  font-weight: 500;
+}
+
+.legal-section {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
+  padding: clamp(20px, 3vw, 32px);
+  box-shadow: 0 35px 65px -45px rgba(79, 70, 229, 0.3);
+  display: grid;
+  gap: 12px;
+}
+
+.legal-section h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.legal-section p {
+  margin: 0;
+  color: #2f3f63;
+  line-height: 1.6;
+}
+
+.legal-section ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #2f3f63;
+  display: grid;
+  gap: 10px;
+  line-height: 1.6;
+}
+
+.legal-section li::marker {
+  color: #4f46e5;
+}
+
+.legal-section a {
+  color: #1d4ed8;
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .legal-page {
+    padding: calc(env(safe-area-inset-top, 0) + 24px) 20px 48px;
+    gap: 24px;
+  }
+
+  .legal-page header {
+    align-items: flex-start;
+  }
+
+  .legal-section {
+    padding: 20px;
+  }
+
+  .legal-back {
+    margin-top: 4px;
+  }
+}
+

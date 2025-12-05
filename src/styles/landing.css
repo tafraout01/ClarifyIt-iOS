@@ -1,0 +1,892 @@
+.landing-page {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #dae4ff 0%, #eef2ff 50%, #f7f9ff 100%);
+  display: flex;
+  flex-direction: column;
+  color: #0f172a;
+  padding: 32px clamp(16px, 6vw, 80px) 64px;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.landing-logo-top {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: clamp(32px, 5vw, 48px) 16px clamp(24px, 4vw, 32px);
+  background: transparent;
+}
+
+.landing-logo-main {
+  width: clamp(200px, 25vw, 280px);
+  height: clamp(200px, 25vw, 280px);
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+}
+
+.landing-header {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Web-only: Center the header navigation */
+.landing-page.web-only .landing-header {
+  justify-content: center;
+  margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+/* iOS-only: Center the header navigation for iOS devices (iPhone and iPad) */
+.landing-page.ios-only .landing-header {
+  justify-content: center;
+  margin-bottom: clamp(40px, 6vw, 64px);
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Ensure navigation is centered on iPad and larger iOS screens */
+@media (min-width: 768px) {
+  .landing-page.ios-only .landing-header {
+    justify-content: center;
+  }
+  
+  .landing-page.ios-only .landing-nav {
+    justify-content: center;
+    width: 100%;
+  }
+}
+
+.landing-nav .nav-link {
+  font-weight: 600;
+  text-decoration: none;
+  color: #1e3060;
+}
+
+.landing-nav .nav-button {
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: white;
+  font-weight: 600;
+  border-radius: 999px;
+  text-decoration: none;
+  box-shadow: 0 20px 50px -28px rgba(99, 102, 241, 0.65);
+}
+
+.landing-main {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 6vw, 72px);
+  margin-top: 0;
+}
+
+.hero {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  text-align: center;
+}
+
+/* Hero logo removed - now using landing-logo-top */
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.7rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.hero p {
+  margin: 0;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: #324464;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.primary-cta {
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 24px 55px -30px rgba(79, 70, 229, 0.65);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #312e81;
+  font-weight: 600;
+}
+
+.badge-logo {
+  width: clamp(36px, 4vw, 48px);
+  height: clamp(36px, 4vw, 48px);
+  object-fit: contain;
+  display: block;
+  border-radius: 0;
+}
+
+/* Subtitle badge style - same as badge but for headings */
+.subtitle-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #312e81;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.dark-theme .subtitle-badge {
+  color: #0071ff;
+  background: rgba(0, 113, 255, 0.15);
+}
+
+.hero-supported {
+  margin-top: 8px;
+  font-size: 0.95rem;
+  color: #475569;
+  font-weight: 500;
+}
+
+.feature-grid-section {
+  text-align: center;
+}
+
+.feature-grid-section h2 {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: #39496b;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.feature-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 18px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  color: #1f2f50;
+  box-shadow: 0 24px 50px -35px rgba(79, 70, 229, 0.32);
+}
+
+.feature-card span {
+  font-size: 22px;
+  color: #4f46e5;
+}
+
+.math-highlight {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: center;
+  text-align: center;
+}
+
+.math-copy h3 {
+  margin: 0 0 12px;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.math-copy p {
+  margin: 0 0 16px;
+  color: #324464;
+}
+
+.math-copy ul {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  color: #1f2f50;
+  font-weight: 500;
+  display: grid;
+  gap: 6px;
+}
+
+.math-copy li::before {
+  content: '•';
+  color: #4f46e5;
+  margin-right: 6px;
+}
+
+.math-card {
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 30px 60px -40px rgba(79, 70, 229, 0.45);
+}
+
+.math-card h4 {
+  margin: 0 0 12px;
+  font-size: 1.1rem;
+}
+
+.math-card ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 10px;
+  color: #1f2f50;
+  font-weight: 500;
+  text-align: left;
+}
+
+.highlights {
+  text-align: center;
+}
+
+.highlights h3 {
+  margin: 0 0 24px;
+  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+}
+
+.highlight-list {
+  display: grid;
+  gap: 18px;
+}
+
+.highlight-card {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 24px;
+  padding: 20px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  color: #1f2f50;
+  box-shadow: 0 28px 60px -40px rgba(79, 70, 229, 0.38);
+}
+
+.highlight-card span {
+  font-size: 30px;
+  color: #4f46e5;
+}
+
+.highlight-card h4 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+}
+
+.highlight-card p {
+  margin: 0;
+  color: #475569;
+  line-height: 1.6;
+}
+
+.landing-footer {
+  margin-top: 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.landing-footer nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.landing-footer a {
+  color: #1f2f50;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+/* Web-only: Footer CTA button */
+.landing-page.web-only .landing-footer {
+  gap: 24px;
+}
+
+.landing-page.web-only .footer-cta {
+  display: inline-block;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 24px 55px -30px rgba(79, 70, 229, 0.65);
+  margin-bottom: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.landing-page.web-only .footer-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 28px 60px -28px rgba(79, 70, 229, 0.75);
+}
+
+/* Hide footer CTA on mobile/iOS/Android */
+.landing-page.ios-only .footer-cta,
+.landing-page:not(.web-only) .footer-cta {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .highlight-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .landing-page {
+    padding: 24px 20px 48px;
+  }
+
+  .landing-header {
+    justify-content: center;
+  }
+
+  .landing-main {
+    margin-top: 24px;
+  }
+}
+
+/* iOS-specific: Ensure all main sections are centered on iPad and larger screens */
+@media (min-width: 768px) {
+  .landing-page.ios-only .hero {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    align-items: center;
+  }
+  
+  .landing-page.ios-only .feature-grid-section {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+  
+  .landing-page.ios-only .math-highlight {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+  
+  .landing-page.ios-only .highlights {
+    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+  }
+}
+
+/* Web-only: Black text colors for web version */
+.landing-page.web-only {
+  color: #000000;
+}
+
+.landing-page.web-only .landing-nav .nav-link {
+  color: #000000;
+}
+
+.landing-page.web-only .hero h1 {
+  color: #000000;
+}
+
+.landing-page.web-only .hero p {
+  color: #000000;
+}
+
+.landing-page.web-only .badge {
+  color: #000000;
+}
+
+.landing-page.web-only .hero-supported {
+  color: #000000;
+}
+
+.landing-page.web-only .feature-grid-section h2 {
+  color: #000000;
+}
+
+.landing-page.web-only .feature-card {
+  color: #000000;
+}
+
+.landing-page.web-only .math-copy h3 {
+  color: #000000;
+}
+
+.landing-page.web-only .math-copy p {
+  color: #000000;
+}
+
+.landing-page.web-only .math-copy ul {
+  color: #000000;
+}
+
+.landing-page.web-only .math-card h4 {
+  color: #000000;
+}
+
+.landing-page.web-only .math-card ol {
+  color: #000000;
+}
+
+.landing-page.web-only .highlights h3 {
+  color: #000000;
+}
+
+.landing-page.web-only .highlight-card {
+  color: #000000;
+}
+
+.landing-page.web-only .highlight-card h4 {
+  color: #000000;
+}
+
+.landing-page.web-only .highlight-card p {
+  color: #000000;
+}
+
+.landing-page.web-only .landing-footer {
+  color: #000000;
+}
+
+.landing-page.web-only .landing-footer a {
+  color: #000000;
+}
+
+/* iOS-only: Black text colors for iOS devices */
+.landing-page.ios-only {
+  color: #000000;
+}
+
+.landing-page.ios-only .landing-nav .nav-link {
+  color: #000000;
+}
+
+.landing-page.ios-only .hero h1 {
+  color: #000000;
+}
+
+.landing-page.ios-only .hero p {
+  color: #000000;
+}
+
+.landing-page.ios-only .badge {
+  color: #000000;
+}
+
+.landing-page.ios-only .hero-supported {
+  color: #000000;
+}
+
+.landing-page.ios-only .feature-grid-section h2 {
+  color: #000000;
+}
+
+.landing-page.ios-only .feature-card {
+  color: #000000;
+}
+
+.landing-page.ios-only .math-copy h3 {
+  color: #000000;
+}
+
+.landing-page.ios-only .math-copy p {
+  color: #000000;
+}
+
+.landing-page.ios-only .math-copy ul {
+  color: #000000;
+}
+
+.landing-page.ios-only .math-card h4 {
+  color: #000000;
+}
+
+.landing-page.ios-only .math-card ol {
+  color: #000000;
+}
+
+.landing-page.ios-only .highlights h3 {
+  color: #000000;
+}
+
+.landing-page.ios-only .highlight-card {
+  color: #000000;
+}
+
+.landing-page.ios-only .highlight-card h4 {
+  color: #000000;
+}
+
+.landing-page.ios-only .highlight-card p {
+  color: #000000;
+}
+
+.landing-page.ios-only .landing-footer {
+  color: #000000;
+}
+
+.landing-page.ios-only .landing-footer a {
+  color: #000000;
+}
+
+/* Dark mode text colors - match dashboard */
+.dark-theme .landing-page {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .landing-nav .nav-link {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .hero h1 {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .hero p {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .hero-supported {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .feature-grid-section h2 {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .feature-card {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .math-copy h3 {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .math-copy p {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .math-copy ul {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .highlights h3 {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .highlight-card {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .highlight-card h4 {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .highlight-card p {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .landing-footer {
+  color: #ffffff; /* White text for clarity */
+}
+
+.dark-theme .landing-footer a {
+  color: #ffffff; /* White text for clarity */
+}
+
+/* Dark mode: Landing page background - must be added for proper dark mode */
+.dark-theme .landing-page {
+  background: linear-gradient(180deg, #0a0e1a 0%, #0f172a 50%, #0f172a 100%);
+  color: #ffffff; /* White text for clarity */
+}
+
+/* Dark mode: Override web-only and ios-only black text with white for better visibility */
+.dark-theme .landing-page.web-only,
+.dark-theme .landing-page.ios-only {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .landing-nav .nav-link,
+.dark-theme .landing-page.ios-only .landing-nav .nav-link {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .hero h1,
+.dark-theme .landing-page.ios-only .hero h1 {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .hero p,
+.dark-theme .landing-page.ios-only .hero p {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .badge,
+.dark-theme .landing-page.ios-only .badge {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .hero-supported,
+.dark-theme .landing-page.ios-only .hero-supported {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .feature-grid-section h2,
+.dark-theme .landing-page.ios-only .feature-grid-section h2 {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .feature-card,
+.dark-theme .landing-page.ios-only .feature-card {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .math-copy h3,
+.dark-theme .landing-page.ios-only .math-copy h3 {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .math-copy p,
+.dark-theme .landing-page.ios-only .math-copy p {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .math-copy ul,
+.dark-theme .landing-page.ios-only .math-copy ul {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .math-card h4,
+.dark-theme .landing-page.ios-only .math-card h4 {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .math-card ol,
+.dark-theme .landing-page.ios-only .math-card ol {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .highlights h3,
+.dark-theme .landing-page.ios-only .highlights h3 {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .highlight-card,
+.dark-theme .landing-page.ios-only .highlight-card {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .highlight-card h4,
+.dark-theme .landing-page.ios-only .highlight-card h4 {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .highlight-card p,
+.dark-theme .landing-page.ios-only .highlight-card p {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .landing-footer,
+.dark-theme .landing-page.ios-only .landing-footer {
+  color: #ffffff !important;
+}
+
+.dark-theme .landing-page.web-only .landing-footer a,
+.dark-theme .landing-page.ios-only .landing-footer a {
+  color: #ffffff !important;
+}
+
+/* Dark mode: Feature cards background */
+.dark-theme .feature-card {
+  background: rgba(15, 23, 42, 0.7);
+  color: #c4b5fd;
+  box-shadow: 0 24px 50px -35px rgba(99, 102, 241, 0.25);
+}
+
+.dark-theme .feature-card span {
+  color: #818cf8;
+}
+
+/* Dark mode: Math card background (ensures consistency with rest of landing page) */
+.dark-theme .landing-page .math-card {
+  background: rgba(15, 23, 42, 0.85);
+  color: #e2e8f0;
+  box-shadow: 0 30px 60px -40px rgba(99, 102, 241, 0.35);
+}
+
+.dark-theme .math-card h4 {
+  color: #0071ff;
+}
+
+.dark-theme .math-card ol {
+  color: #c4b5fd;
+}
+
+/* Dark mode: Highlight cards background */
+.dark-theme .highlight-card {
+  background: rgba(15, 23, 42, 0.78);
+  color: #c4b5fd;
+  box-shadow: 0 28px 60px -40px rgba(99, 102, 241, 0.3);
+}
+
+.dark-theme .highlight-card span {
+  color: #818cf8;
+}
+
+/* Dark mode: Badge elements */
+.dark-theme .badge {
+  background: rgba(0, 113, 255, 0.15);
+  color: #818cf8;
+}
+
+/* Dark mode: Math copy list item bullets */
+.dark-theme .math-copy li::before {
+  color: #818cf8;
+}
+
+/* Dark mode: Feature grid section heading */
+.dark-theme .feature-grid-section h2 {
+  color: #0071ff;
+}
+
+/* Scroll-triggered fade-in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 50px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Default: Content visible for non-iOS platforms and if animations don't trigger */
+.hero,
+.feature-grid-section,
+.math-highlight,
+.highlights {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* iOS: Ensure Hero section is always visible */
+.landing-page.ios-only .hero {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) !important;
+}
+
+/* iOS: Feature Grid starts hidden, animates when fade-in is added */
+.landing-page.ios-only .feature-grid-section:not(.fade-in) {
+  opacity: 0;
+  transform: translate3d(0, 50px, 0);
+}
+
+/* iOS: Math Highlight and Highlights sections - start hidden, animate when fade-in is added */
+.landing-page.ios-only .math-highlight:not(.fade-in),
+.landing-page.ios-only .highlights:not(.fade-in) {
+  opacity: 0;
+  transform: translate3d(0, 50px, 0);
+}
+
+/* iOS: Feature Grid can animate on scroll, but is visible by default */
+.landing-page.ios-only .feature-grid-section.fade-in {
+  animation: fadeInUp 1s ease-out forwards;
+  will-change: auto;
+}
+
+/* Non-iOS: Feature Grid animations */
+.feature-grid-section.fade-in {
+  opacity: 1;
+  animation: fadeInUp 1s ease-out forwards;
+  will-change: auto;
+}
+
+/* iOS: Math Highlight can animate on scroll, but is visible by default */
+.landing-page.ios-only .math-highlight.fade-in {
+  animation: fadeInUp 1s ease-out forwards;
+  will-change: auto;
+}
+
+/* Non-iOS: Math Highlight animations */
+.math-highlight.fade-in {
+  opacity: 1;
+  animation: fadeInUp 1s ease-out forwards;
+  will-change: auto;
+}
+
+/* iOS: Highlights section is visible by default */
+.landing-page.ios-only .highlights.fade-in {
+  opacity: 1;
+}
+
+/* Non-iOS: Highlights section */
+.highlights.fade-in {
+  opacity: 1;
+}
+
+.highlights.fade-in .highlight-card {
+  opacity: 0;
+  transform: translate3d(0, 50px, 0);
+  will-change: transform, opacity;
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+/* Default: Cards visible for non-iOS platforms */
+.highlights .highlight-card,
+.feature-grid-section .feature-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* iOS: Cards start hidden, animate when parent has fade-in */
+.landing-page.ios-only .feature-grid-section:not(.fade-in) .feature-card,
+.landing-page.ios-only .highlights:not(.fade-in) .highlight-card {
+  opacity: 0;
+  transform: translate3d(0, 50px, 0);
+}
+
+/* iOS: Feature cards can still animate when parent has fade-in class */
+.landing-page.ios-only .feature-grid-section.fade-in .feature-card {
+  animation: fadeInUp 1s ease-out forwards;
+}
+
+/* Non-iOS: Feature cards animation */
+.feature-grid-section.fade-in .feature-card {
+  opacity: 1;
+  animation: fadeInUp 1s ease-out forwards;
+}
+

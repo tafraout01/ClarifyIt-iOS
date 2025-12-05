@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting...</title>
+  <script>
+    // Redirect immediately in the <head> to prevent any visible page load
+    (function() {
+      // Get the full URL with all query parameters and hash fragments
+      const url = window.location.href;
+      
+      // Extract query params and hash from the HTTPS URL
+      const urlObj = new URL(url);
+      const queryParams = urlObj.search; // Includes the ? if present
+      const hashFragment = urlObj.hash; // Includes the # if present
+      
+      // Build the deep link URL with all parameters
+      let deepLink = 'clarifyit://auth-callback';
+      
+      if (queryParams) {
+        deepLink += queryParams;
+      }
+      
+      if (hashFragment) {
+        // If we have both query params and hash, we need to handle it carefully
+        // Hash fragments typically contain tokens: #access_token=...&refresh_token=...
+        if (queryParams) {
+          // Query params already added, add hash fragment
+          deepLink += hashFragment;
+        } else {
+          // Only hash fragment, add it directly
+          deepLink += hashFragment;
+        }
+      }
+      
+      // Try immediate redirect using window.location.replace()
+      // This works better than window.location.href for preventing back navigation
+      try {
+        window.location.replace(deepLink);
+      } catch (e) {
+        // Fallback to window.location.href
+        window.location.href = deepLink;
+      }
+      
+      // If redirect doesn't work within 100ms, show fallback
+      setTimeout(function() {
+        // Still on this page - redirect might have failed
+        document.body.innerHTML = '<p>Redirecting to app... <a href="' + deepLink + '">Click here if not redirected automatically</a></p>';
+        // Try one more time
+        window.location.href = deepLink;
+      }, 100);
+    })();
+  </script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    p {
+      text-align: center;
+      color: #333;
+    }
+    a {
+      color: #007AFF;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <p>Redirecting to app...</p>
+</body>
+</html>
+

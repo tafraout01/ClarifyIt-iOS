@@ -1,0 +1,222 @@
+.quiz-page {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 160px;
+}
+
+.quiz-page.empty {
+  text-align: center;
+  align-content: start;
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  padding: clamp(18px, 4vw, 28px);
+  border-radius: 26px;
+  box-shadow: 0 45px 75px -48px rgba(79, 70, 229, 0.32);
+}
+
+.quiz-header h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+}
+
+.quiz-header p {
+  margin: 6px 0 0;
+  color: #4b5a7a;
+}
+
+.ghost {
+  border: none;
+  border-radius: 16px;
+  padding: 10px 16px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.quiz-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 28px;
+  padding: clamp(22px, 5vw, 32px);
+  box-shadow: 0 45px 75px -48px rgba(79, 70, 229, 0.32);
+  display: grid;
+  gap: 18px;
+}
+
+.question-header .badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.question-header h2 {
+  margin: 12px 0 0;
+  font-size: 1.2rem;
+  color: #1f2f50;
+}
+
+.options {
+  display: grid;
+  gap: 12px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 18px;
+  border: none;
+  text-align: left;
+  padding: 14px 16px;
+  cursor: pointer;
+  background: rgba(99, 102, 241, 0.08);
+  font-weight: 500;
+  color: #1f2f50;
+  box-shadow: 0 25px 55px -45px rgba(79, 70, 229, 0.35);
+}
+
+.option .label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(99, 102, 241, 0.18);
+  color: #4338ca;
+  font-weight: 700;
+}
+
+.option.selected {
+  background: rgba(129, 140, 248, 0.25);
+  border: 2px solid rgba(99, 102, 241, 0.35);
+}
+
+.option.correct {
+  background: rgba(34, 197, 94, 0.2);
+  border: 2px solid rgba(34, 197, 94, 0.6);
+}
+
+.option.incorrect {
+  background: rgba(248, 113, 113, 0.2);
+  border: 2px solid rgba(248, 113, 113, 0.6);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.explanation {
+  border-radius: 18px;
+  background: rgba(248, 250, 252, 0.9);
+  padding: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: #1f2f50;
+}
+
+.quiz-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.primary,
+.secondary {
+  border: none;
+  border-radius: 16px;
+  padding: 12px 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  box-shadow: 0 25px 55px -34px rgba(79, 70, 229, 0.48);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary {
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f2f50;
+  box-shadow: 0 20px 45px -35px rgba(79, 70, 229, 0.3);
+}
+
+.results {
+  text-align: center;
+  display: grid;
+  gap: 12px;
+}
+
+.results-suggestion {
+  margin: 0;
+  color: #4b5a7a;
+}
+
+/* Dark mode - quiz header has white background, text should be dark */
+.dark-theme .quiz-header {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.dark-theme .quiz-header h1 {
+  color: #0071ff;
+}
+
+.dark-theme .quiz-header p {
+  color: #4b5a7a;
+}
+
+/* Quiz card gets dark background in dark mode, so question text can be purple */
+.dark-theme .question-header h2 {
+  color: #0071ff;
+}
+
+/* Explanation has light background, text should be dark */
+.dark-theme .explanation {
+  background: rgba(248, 250, 252, 0.9);
+  color: #1f2f50;
+}
+
+.dark-theme .results-suggestion {
+  color: #c4b5fd;
+}
+
+/* Make quiz question options text white in dark mode for visibility */
+.dark-theme .option {
+  color: #ffffff;
+}
+
+.dark-theme .option .label {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Subtitle badge style - same as landing page badge */
+.subtitle-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #312e81;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.dark-theme .subtitle-badge {
+  color: #0071ff;
+  background: rgba(0, 113, 255, 0.15);
+}

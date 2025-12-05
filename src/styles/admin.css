@@ -1,0 +1,192 @@
+.admin-page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+  padding-bottom: 140px;
+}
+
+.admin-header {
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.admin-header h1 {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  color: #1f2f50;
+}
+
+.dark-theme .admin-header h1 {
+  color: #0071ff;
+}
+
+.admin-header p {
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.dark-theme .admin-header p {
+  color: #94a3b8;
+}
+
+.admin-section {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 45px 75px -50px rgba(79, 70, 229, 0.35);
+}
+
+.dark-theme .admin-section {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  color: #f1f5f9;
+}
+
+.admin-section h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.25rem;
+  color: #1f2f50;
+}
+
+.dark-theme .admin-section h2 {
+  color: #0071ff;
+}
+
+.admin-description {
+  margin-bottom: 24px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.dark-theme .admin-description {
+  color: #94a3b8;
+}
+
+.admin-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.admin-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 640px) {
+  .admin-form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.admin-form-group label {
+  font-weight: 600;
+  color: #1f2f50;
+  font-size: 0.9rem;
+}
+
+.dark-theme .admin-form-group label {
+  color: #f1f5f9;
+}
+
+.admin-form-group input,
+.admin-form-group select {
+  padding: 12px 16px;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+  background: white;
+  color: #1f2f50;
+}
+
+.admin-form-group input:focus,
+.admin-form-group select:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.dark-theme .admin-form-group input,
+.dark-theme .admin-form-group select {
+  background: rgba(30, 41, 59, 0.5);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #f1f5f9;
+}
+
+.admin-form-group input:disabled,
+.admin-form-group select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-grant-button {
+  padding: 16px 24px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-top: 8px;
+}
+
+.admin-grant-button:hover:not(:disabled) {
+  background: #059669;
+}
+
+.admin-grant-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.admin-message {
+  padding: 16px;
+  border-radius: 12px;
+  margin-top: 16px;
+  font-weight: 500;
+  word-wrap: break-word;
+}
+
+.admin-message.success {
+  background: rgba(16, 185, 129, 0.1);
+  color: #059669;
+  border: 2px solid #10b981;
+}
+
+.dark-theme .admin-message.success {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+.admin-message.error {
+  background: rgba(239, 68, 68, 0.1);
+  color: #dc2626;
+  border: 2px solid #ef4444;
+}
+
+.dark-theme .admin-message.error {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.admin-loading {
+  text-align: center;
+  padding: 48px;
+  font-size: 1.2rem;
+  color: #64748b;
+}
+
+.dark-theme .admin-loading {
+  color: #94a3b8;
+}
+

@@ -1,0 +1,1185 @@
+.math-page {
+  display: grid;
+  gap: 24px;
+  padding-bottom: 160px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.math-card {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 28px;
+  padding: clamp(16px, 3vw, 24px);
+  box-shadow: 0 45px 75px -48px rgba(79, 70, 229, 0.32);
+  display: grid;
+  gap: 14px;
+  transition: background 0.3s ease;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+.dark-theme .math-card {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  color: #f1f5f9;
+}
+
+.math-card.centered {
+  text-align: center;
+  align-items: center;
+}
+
+.math-card h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+}
+
+.lead {
+  margin: 0;
+  color: #4b5a7a;
+}
+
+.mode-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.mode-card {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: rgba(99, 102, 241, 0.08);
+  border-radius: 18px;
+  padding: 14px 18px;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+}
+
+.mode-card span {
+  font-size: 26px;
+  color: #4338ca;
+}
+
+.mode-card h2 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.mode-card p {
+  margin: 4px 0 0;
+  color: #4b5a7a;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+textarea {
+  width: 100%;
+  min-height: 160px;
+  border-radius: 20px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 14px;
+  resize: vertical;
+  font-family: inherit;
+  font-size: 16px; /* Prevents iOS auto-zoom */
+}
+
+textarea:focus {
+  outline: none;
+  border-color: rgba(99, 102, 241, 0.55);
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25);
+}
+
+.solver-upload {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.solver-upload label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #4338ca;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.upload-count {
+  color: #4b5a7a;
+  font-size: 0.95rem;
+}
+
+.primary {
+  border: none;
+  border-radius: 18px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 25px 55px -34px rgba(79, 70, 229, 0.48);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-text {
+  margin: 0;
+  color: #b91c1c;
+}
+
+.solution {
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.solution p {
+  color: #1f2f50;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.6;
+}
+
+.dark-theme .solution p {
+  color: #ffffff;
+}
+
+.final-answer {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1f2f50;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.solution-steps ol {
+  margin: 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: hidden;
+}
+
+.solution-steps ol li {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.solution-steps ol li p,
+.solution-steps ol li strong,
+.solution-steps ol li small {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.solution-steps ol li small {
+  line-height: 1.5;
+}
+
+/* Math page specific font size adjustments - scoped to .math-card .solution only */
+/* Ensure all solution elements are constrained */
+.math-card .solution {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.math-card .solution * {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.math-card .solution h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-weight: 600;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.math-card .solution h3 {
+  margin: 0 0 8px;
+  font-size: clamp(0.95rem, 2.3vw, 1.1rem);
+  font-weight: 600;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.4;
+  min-width: 0;
+}
+
+.math-card .solution p {
+  color: #1f2f50;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+  font-size: clamp(0.9rem, 2.2vw, 1rem);
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.dark-theme .math-card .solution p {
+  color: #ffffff;
+}
+
+.math-card .final-answer {
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  font-weight: 700;
+  color: #1f2f50;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  line-height: 1.4;
+}
+
+.math-card .solution-steps ol {
+  margin: 0;
+  padding-left: clamp(12px, 3vw, 18px);
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  list-style-position: outside;
+}
+
+.math-card .solution-steps ol li {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  line-height: 1.4;
+  padding-right: 0;
+  margin-right: 0;
+}
+
+.math-card .solution-steps ol li p,
+.math-card .solution-steps ol li strong,
+.math-card .solution-steps ol li small {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.math-card .solution-steps ol li strong {
+  font-size: clamp(0.9rem, 2.1vw, 1rem);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.math-card .solution-steps ol li p {
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  line-height: 1.4;
+}
+
+.math-card .solution-steps ol li small {
+  font-size: clamp(0.8rem, 1.9vw, 0.9rem);
+  line-height: 1.35;
+  display: block;
+}
+
+/* Ensure recognized problem text fits */
+.math-card .solution > p:first-of-type {
+  font-size: clamp(0.9rem, 2.2vw, 1rem);
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+/* Concepts and practice sections - math page only */
+.math-card .concepts ul,
+.math-card .practice ul {
+  margin: 0;
+  padding-left: clamp(12px, 3vw, 18px);
+  color: #1f2f50;
+  font-size: clamp(0.85rem, 2vw, 0.95rem);
+  line-height: 1.4;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.math-card .concepts ul li,
+.math-card .practice ul li {
+  margin-bottom: 5px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.step-visual {
+  margin: 12px 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.concepts ul,
+.practice ul {
+  margin: 0;
+  padding-left: 20px;
+  color: #1f2f50;
+}
+
+.practice-card.animated {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.quiz-question-card.kid-friendly {
+  animation: slideInBounce 0.6s ease-out;
+}
+
+@keyframes slideInBounce {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+  }
+  60% {
+    transform: translateY(-5px) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.question-text.bounce-in {
+  animation: bounceIn 0.8s ease-out;
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3) rotate(-5deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(2deg);
+  }
+  70% {
+    transform: scale(0.9) rotate(-1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.options-grid .option.option-entrance {
+  animation: fadeInUp 0.5s ease-out both;
+  animation-delay: calc(var(--option-index, 0) * 0.1s);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.options-grid .option.wiggle-on-hover:hover:not(:disabled) {
+  animation: wiggle 0.5s ease-in-out;
+}
+
+@keyframes wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-3deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(3deg) scale(1.05);
+  }
+}
+
+.answer-feedback.celebrate {
+  animation: celebrateEntrance 0.6s ease-out;
+}
+
+@keyframes celebrateEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(-10deg);
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.correct-celebration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.celebration-stars {
+  display: flex;
+  gap: 8px;
+  animation: starsPop 0.8s ease-out;
+}
+
+.celebration-stars .star {
+  font-size: 2rem;
+  animation: starBounce 0.6s ease-out;
+  animation-delay: calc(var(--star-index, 0) * 0.15s);
+  display: inline-block;
+}
+
+.celebration-stars .star:nth-child(1) {
+  --star-index: 0;
+}
+
+.celebration-stars .star:nth-child(2) {
+  --star-index: 1;
+}
+
+.celebration-stars .star:nth-child(3) {
+  --star-index: 2;
+}
+
+@keyframes starsPop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes starBounce {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-15px) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(0) rotate(10deg);
+  }
+  75% {
+    transform: translateY(-8px) rotate(-5deg);
+  }
+}
+
+.quiz-results {
+  animation: resultsEntrance 0.7s ease-out;
+}
+
+@keyframes resultsEntrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(20px);
+  }
+  60% {
+    transform: scale(1.05) translateY(-5px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.question-result {
+  animation: resultSlideIn 0.5s ease-out;
+  animation-fill-mode: both;
+}
+
+.question-result:nth-child(1) {
+  animation-delay: 0.1s;
+}
+
+.question-result:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.question-result:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.question-result:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.question-result:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+@keyframes resultSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.quiz-progress {
+  animation: progressPulse 1s ease-out;
+}
+
+@keyframes progressPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.adventure-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.adventure-controls select {
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 10px 12px;
+  font-size: 1rem;
+}
+
+.adventure-card {
+  display: grid;
+  gap: 12px;
+  background: rgba(248, 250, 252, 0.95);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.options-grid.playful .option {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.options-grid.playful .option:active {
+  transform: scale(0.96);
+  box-shadow: 0 15px 35px -30px rgba(79, 70, 229, 0.45);
+}
+
+.options-vertical {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.options-grid .option {
+  border: none;
+  border-radius: 12px;
+  padding: 16px 20px;
+  background: rgba(99, 102, 241, 0.15);
+  border: 2px solid rgba(99, 102, 241, 0.3);
+  box-shadow: 0 4px 12px -4px rgba(99, 102, 241, 0.25);
+  cursor: pointer;
+  font-weight: 600;
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  color: #4338ca;
+  transition: all 0.2s ease;
+}
+
+.options-grid .option:hover {
+  background: rgba(99, 102, 241, 0.25);
+  border-color: rgba(99, 102, 241, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.35);
+}
+
+.options-grid .option.selected {
+  background: rgba(99, 102, 241, 0.35);
+  border-color: rgba(99, 102, 241, 0.6);
+  color: #312e81;
+  box-shadow: 0 6px 16px -4px rgba(99, 102, 241, 0.4);
+}
+
+.options-grid .option.correct {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: white;
+  animation: correctPulse 0.6s ease, correctGlow 1s ease-out;
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+}
+
+@keyframes correctGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(34, 197, 94, 0.8), 0 0 40px rgba(34, 197, 94, 0.4);
+  }
+}
+
+.options-grid .option.incorrect {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+}
+
+.options-grid .option.animate-correct {
+  animation: correctBounce 0.8s ease;
+}
+
+@keyframes correctPulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes correctBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-12px) scale(1.08) rotate(-5deg);
+  }
+  50% {
+    transform: translateY(0) scale(1.15) rotate(5deg);
+  }
+  75% {
+    transform: translateY(-6px) scale(1.08) rotate(-2deg);
+  }
+}
+
+.options-grid.playful .option:active {
+  transform: scale(0.95) rotate(2deg);
+  transition: transform 0.1s ease;
+}
+
+.problem {
+  font-size: 1.05rem;
+  color: #1f2f50;
+}
+
+.result-message {
+  font-weight: 600;
+  color: #4338ca;
+}
+
+.solution-explanation {
+  border-radius: 16px;
+  background: rgba(99, 102, 241, 0.08);
+  padding: 12px 14px;
+}
+
+.quiz-question-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 24px;
+}
+
+.quiz-progress {
+  text-align: center;
+  font-weight: 600;
+  color: #4b5a7a;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.question-text {
+  margin: 0;
+  font-size: 1.3rem;
+  color: #1f2f50;
+  text-align: center;
+  padding: 0 16px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.math-actions-bar {
+  display: flex;
+  justify-content: center;
+  padding: 12px 0;
+  margin-bottom: 16px;
+}
+
+.answer-feedback {
+  display: grid;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.correct-message {
+  margin: 0;
+  color: #16a34a;
+  font-weight: 600;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.incorrect-explanation {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.incorrect-message {
+  margin: 0;
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.explanation-text {
+  margin: 0;
+  color: #1f2f50;
+  line-height: 1.6;
+}
+
+.quiz-results {
+  display: grid;
+  gap: 24px;
+}
+
+.quiz-results h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.8rem;
+  color: #1f2f50;
+}
+
+.final-score {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #4338ca;
+  margin: 0;
+}
+
+.results-breakdown {
+  display: grid;
+  gap: 16px;
+}
+
+.question-result {
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(248, 250, 252, 0.95);
+  border: 2px solid transparent;
+}
+
+.question-result.correct {
+  border-color: rgba(22, 163, 74, 0.3);
+  background: rgba(22, 163, 74, 0.05);
+}
+
+.question-result.incorrect {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.question-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.question-header .material-symbols-outlined {
+  font-size: 24px;
+}
+
+.question-result.correct .material-symbols-outlined {
+  color: #16a34a;
+}
+
+.question-result.incorrect .material-symbols-outlined {
+  color: #dc2626;
+}
+
+.question-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1f2f50;
+  flex: 1;
+}
+
+.user-answer {
+  margin: 8px 0;
+  color: #4b5a7a;
+  font-weight: 600;
+}
+
+.explanation-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.correct-answer {
+  margin: 0 0 8px;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.explanation-section .explanation {
+  margin: 0;
+  color: #1f2f50;
+  line-height: 1.6;
+}
+
+@media (min-width: 720px) {
+  .mode-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Dark mode text colors - match dashboard */
+.dark-theme .math-card h1 {
+  color: #0071ff;
+}
+
+.dark-theme .lead {
+  color: #c4b5fd;
+}
+
+.dark-theme .mode-card h2 {
+  color: #0071ff;
+}
+
+.dark-theme .mode-card p {
+  color: #c4b5fd;
+}
+
+.dark-theme .upload-count {
+  color: #c4b5fd;
+}
+
+.dark-theme .explanation-section .explanation {
+  color: #c4b5fd;
+}
+
+/* Math page dark mode - answers should be white (not purple) for better visibility */
+.dark-theme .correct-answer {
+  color: #ffffff;
+}
+
+.dark-theme .final-answer {
+  color: #ffffff;
+}
+
+/* Solution steps - make all text white in dark mode for visibility */
+.dark-theme .solution-steps ol li {
+  color: #ffffff;
+}
+
+.dark-theme .solution-steps ol li p {
+  color: #ffffff;
+}
+
+.dark-theme .solution-steps ol li strong {
+  color: #ffffff;
+}
+
+.dark-theme .solution-steps ol li small {
+  color: #ffffff;
+}
+
+.dark-theme .problem {
+  color: #ffffff;
+}
+
+.dark-theme .concepts ul,
+.dark-theme .practice ul {
+  color: #ffffff;
+}
+
+/* Visual Explanation (SVG Diagram) Styles */
+.visual-explanation-container {
+  margin: 24px 0;
+  padding: 20px;
+  background: rgba(106, 63, 244, 0.05);
+  border-radius: 16px;
+  border: 1px solid rgba(106, 63, 244, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.visual-explanation-container h3 {
+  margin: 0 0 16px;
+  width: 100%;
+  text-align: left;
+}
+
+.svg-wrapper {
+  max-width: 100%;
+  min-height: 200px; /* Minimum height for small diagrams */
+  max-height: 600px; /* Increased from 400px for larger diagrams */
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: auto;
+  /* Allow container to grow based on content */
+  overflow-x: auto;
+  overflow-y: auto;
+  /* Enable pinch-to-zoom and pan gestures */
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.svg-wrapper svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  display: block;
+  /* Ensure SVG scales proportionally and fits container */
+  object-fit: contain;
+  /* Preserve aspect ratio */
+  preserveAspectRatio: xMidYMid meet;
+}
+
+/* For larger diagrams, allow more space on bigger screens */
+@media (min-width: 768px) {
+  .svg-wrapper {
+    max-height: 800px; /* Even more space on larger screens */
+  }
+}
+
+/* Dark mode adjustments */
+.dark-theme .visual-explanation-container {
+  background: rgba(106, 63, 244, 0.1);
+  border-color: rgba(106, 63, 244, 0.25);
+}
+
+.dark-theme .svg-wrapper svg {
+  filter: brightness(1.1); /* Slightly brighter for dark mode visibility */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .visual-explanation-container {
+    padding: 16px;
+    margin: 20px 0;
+  }
+  
+  .svg-wrapper {
+    max-height: 500px; /* Increased from 300px for mobile */
+    min-height: 150px;
+  }
+}
+
+/* Math actions bar */
+.math-actions-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+/* Math save form */
+.math-save-form {
+  margin-top: 20px;
+  padding: 20px;
+  background: rgba(99, 102, 241, 0.05);
+  border-radius: 16px;
+  border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.math-save-form h3 {
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+  color: #1f2f50;
+}
+
+.math-save-form input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 12px;
+  font-size: 1rem;
+  margin-bottom: 16px;
+  box-sizing: border-box;
+}
+
+.math-save-form input:focus {
+  outline: none;
+  border-color: #0071ff;
+  box-shadow: 0 0 0 3px rgba(0, 113, 255, 0.1);
+}
+
+.math-save-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.dark-theme .math-save-form {
+  background: rgba(99, 102, 241, 0.1);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.dark-theme .math-save-form h3 {
+  color: #0071ff;
+}
+
+.dark-theme .math-save-form input {
+  background: rgba(30, 41, 59, 0.5);
+  border-color: rgba(148, 163, 184, 0.2);
+  color: #f1f5f9;
+}
+
+.dark-theme .math-save-form input:focus {
+  border-color: #0071ff;
+  box-shadow: 0 0 0 3px rgba(0, 113, 255, 0.2);
+}
+
+/* Grade Practice page - make questions and answers white in dark mode */
+.dark-theme .question-text {
+  color: #ffffff;
+}
+
+.dark-theme .quiz-progress {
+  color: #ffffff;
+}
+
+.dark-theme .explanation-text {
+  color: #ffffff;
+}
+
+.dark-theme .question-header h3 {
+  color: #0071ff;
+}
+
+.dark-theme .user-answer {
+  color: #ffffff;
+}
+
+.dark-theme .quiz-results h2 {
+  color: #0071ff;
+}
+
+.dark-theme .final-score {
+  color: #ffffff;
+}
+
+/* Subtitle badge style - same as landing page badge */
+.subtitle-badge {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.12);
+  color: #312e81;
+  font-weight: 600;
+  font-size: 0.9em;
+}
+
+.dark-theme .subtitle-badge {
+  color: #0071ff;
+  background: rgba(0, 113, 255, 0.15);
+}

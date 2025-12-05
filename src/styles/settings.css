@@ -1,0 +1,559 @@
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 140px;
+}
+
+.settings-section {
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
+  padding: clamp(20px, 4vw, 32px);
+  box-shadow: 0 45px 75px -50px rgba(79, 70, 229, 0.35);
+  display: grid;
+  gap: 18px;
+  transition: background 0.3s ease;
+}
+
+.dark-theme .settings-section {
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.1);
+  color: #f1f5f9;
+}
+
+.settings-section h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #1f2f50;
+}
+
+.profile {
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.profile-photo-section {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.profile-photo-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-photo {
+  width: clamp(120px, 15vw, 160px);
+  height: clamp(120px, 15vw, 160px);
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #7c3aed);
+  color: white;
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -40px rgba(79, 70, 229, 0.5);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.profile-photo:hover {
+  transform: scale(1.05);
+}
+
+.profile-photo:active {
+  transform: scale(0.95);
+}
+
+/* Hide edit icon - profile photo is now directly tappable */
+.profile-photo-edit-icon {
+  display: none;
+}
+
+.pro-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #78350f;
+  font-weight: 700;
+  font-size: 0.75rem;
+  box-shadow: 0 4px 12px -4px rgba(251, 191, 36, 0.4);
+  margin-top: 4px;
+}
+
+.pro-badge .material-symbols-outlined {
+  font-size: 16px;
+}
+
+.profile-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-name-section {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.profile-name-display-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.profile-name-display-container:hover {
+  opacity: 0.7;
+}
+
+.profile-name-text {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1f2f50;
+  text-align: center;
+}
+
+.dark-theme .profile-name-text {
+  color: #f1f5f9;
+}
+
+.profile-name-input-container {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 400px;
+  justify-content: center;
+}
+
+.profile-name-input {
+  flex: 1;
+  max-width: 300px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  padding: 12px 16px;
+  font-size: 1rem;
+}
+
+/* Hide edit icon - name is now directly tappable */
+.profile-name-edit-icon {
+  display: none;
+}
+
+.profile-name-save-icon,
+.profile-name-cancel-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-name-save-icon {
+  background: rgba(22, 163, 74, 0.15);
+  color: #16a34a;
+}
+
+.profile-name-save-icon:hover:not(:disabled) {
+  background: rgba(22, 163, 74, 0.25);
+  transform: scale(1.05);
+}
+
+.profile-name-save-icon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profile-name-cancel-icon {
+  background: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+}
+
+.profile-name-cancel-icon:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.25);
+  transform: scale(1.05);
+}
+
+.profile-name-save-icon .material-symbols-outlined,
+.profile-name-cancel-icon .material-symbols-outlined {
+  font-size: 20px;
+}
+
+.subscription h2 {
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.subscription .plan-label {
+  margin: 4px 0;
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: #111827;
+}
+
+.subscription .plan-copy {
+  margin: 0;
+  color: #4b5a7a;
+  line-height: 1.5;
+}
+
+.subscription-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.primary,
+.ghost,
+.secondary,
+.danger-button {
+  border-radius: 18px;
+  padding: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+}
+
+.primary {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  color: white;
+  box-shadow: 0 25px 55px -36px rgba(79, 70, 229, 0.5);
+}
+
+.ghost {
+  background: rgba(255, 255, 255, 0.85);
+  color: #1f2f50;
+  box-shadow: 0 20px 45px -35px rgba(79, 70, 229, 0.25);
+}
+
+.secondary {
+  background: rgba(234, 179, 8, 0.18);
+  color: #b45309;
+  box-shadow: 0 20px 45px -35px rgba(180, 83, 9, 0.25);
+}
+
+.danger-button {
+  background: rgba(248, 113, 113, 0.18);
+  color: #b91c1c;
+  box-shadow: 0 20px 45px -35px rgba(185, 28, 28, 0.25);
+  /* iOS touch handling */
+  -webkit-tap-highlight-color: rgba(248, 113, 113, 0.3);
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  position: relative;
+  z-index: 1;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.setting-row h3 {
+  margin: 0 0 4px;
+}
+
+.setting-row p {
+  margin: 0;
+  color: #4b5a7a;
+}
+
+/* Dark mode text colors - match dashboard */
+.dark-theme .settings-section h2 {
+  color: #0071ff;
+}
+
+.dark-theme .setting-row p {
+  color: #c4b5fd;
+}
+
+/* Dark mode - pill toggle active button has white background, text should be dark */
+.dark-theme .pill-toggle button.active {
+  color: #4338ca;
+  background: white;
+}
+
+.theme-toggle {
+  width: 70px;
+  height: 36px;
+  border-radius: 18px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.theme-toggle.light {
+  background: rgba(99, 102, 241, 0.15);
+  color: #4338ca;
+}
+
+.theme-toggle.dark {
+  background: rgba(17, 24, 39, 0.85);
+  color: #f9fafb;
+}
+
+.slider-row {
+  display: grid;
+  gap: 14px;
+}
+
+.slider-row input[type='range'] {
+  width: 100%;
+  accent-color: #6366f1;
+}
+
+.slider-row input[type='range']::-webkit-slider-thumb {
+  background: #6366f1;
+}
+
+.slider-row input[type='range']::-moz-range-thumb {
+  background: #6366f1;
+}
+
+.difficulty-row {
+  display: grid;
+  gap: 12px;
+}
+
+.pill-toggle {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: rgba(99, 102, 241, 0.08);
+  border-radius: 20px;
+  padding: 4px;
+  gap: 6px;
+}
+
+.pill-toggle button {
+  border: none;
+  border-radius: 16px;
+  padding: 10px 12px;
+  font-weight: 600;
+  color: #4b5a7a;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pill-toggle button.active {
+  background: white;
+  color: #4338ca;
+  box-shadow: 0 12px 30px -18px rgba(79, 70, 229, 0.4);
+}
+
+.select-row {
+  display: grid;
+  gap: 8px;
+}
+
+.select-row select {
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: rgba(248, 250, 252, 0.9);
+}
+
+.link-list {
+  display: grid;
+  gap: 12px;
+}
+
+.link-list a {
+  border-radius: 16px;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: #4338ca;
+  background: rgba(99, 102, 241, 0.1);
+  font-weight: 600;
+  text-align: center;
+}
+
+.danger {
+  align-items: center;
+}
+
+.error-text {
+  margin: 0;
+  color: #b91c1c;
+}
+
+.app-version {
+  margin: 0;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+/* Account Deletion Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-content {
+  background: var(--bg-color, #ffffff);
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 500px;
+  width: 100%;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+  margin: 0 0 16px;
+  color: var(--text-color, #1f2937);
+  font-size: 1.5rem;
+}
+
+.modal-content p {
+  margin: 0 0 12px;
+  color: var(--text-color, #4b5563);
+  line-height: 1.6;
+}
+
+.warning-text {
+  margin-top: 16px !important;
+  font-weight: 600;
+  color: var(--text-color, #1f2937) !important;
+}
+
+.warning-list {
+  margin: 12px 0 24px;
+  padding-left: 24px;
+  color: var(--text-color, #4b5563);
+}
+
+.warning-list li {
+  margin-bottom: 8px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
+
+/* Sign Out button - hot red */
+.sign-out-button {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  box-shadow: 0 20px 45px -35px rgba(220, 38, 38, 0.4) !important;
+}
+
+.dark-theme .sign-out-button {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+/* Danger Zone section - separate from Account section */
+.danger-zone {
+  margin-top: 32px;
+  border-top: 1px solid rgba(148, 163, 184, 0.2);
+  padding-top: 32px;
+}
+
+.dark-theme .danger-zone {
+  border-top-color: rgba(148, 163, 184, 0.1);
+}
+
+.danger-zone-warning {
+  margin: 0 0 16px;
+  color: #64748b;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.dark-theme .danger-zone-warning {
+  color: #94a3b8;
+}
+
+/* Delete Account as subtle text link - less prominent */
+.delete-account-link {
+  background: none !important;
+  border: none;
+  color: #ef4444;
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 8px 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: rgba(239, 68, 68, 0.4);
+  text-underline-offset: 4px;
+  transition: color 0.2s ease, text-decoration-color 0.2s ease;
+  width: 100%;
+  text-align: left;
+}
+
+.delete-account-link:hover {
+  color: #dc2626;
+  text-decoration-color: rgba(220, 38, 38, 0.6);
+}
+
+.dark-theme .delete-account-link {
+  color: #f87171;
+  text-decoration-color: rgba(248, 113, 113, 0.4);
+}
+
+.dark-theme .delete-account-link:hover {
+  color: #ef4444;
+  text-decoration-color: rgba(239, 68, 68, 0.6);
+}
+
+.dark-theme .modal-content {
+  background: #1f2937;
+}
+
+.dark-theme .modal-content h2 {
+  color: #ffffff;
+}
+
+.dark-theme .modal-content p,
+.dark-theme .warning-list {
+  color: #d1d5db;
+}
+
+.dark-theme .warning-text {
+  color: #ffffff !important;
+}
+
+@media (min-width: 720px) {
+  .subscription-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
